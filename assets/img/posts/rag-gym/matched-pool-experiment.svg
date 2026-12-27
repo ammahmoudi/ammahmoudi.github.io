@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="740" viewBox="0 0 520 740" role="img" aria-labelledby="experiment-title experiment-desc">
+  <title id="experiment-title">My proposal: one candidate pool, two selectors</title>
+  <desc id="experiment-desc">
+    This proposed experiment is not a result from the paper. Freeze the actor and state, generate one candidate pool and share it with a
+    uniform-random selector and the critic. Continue each selected action under the same corpus, continuation policy and remaining budget. The paper
+    and critic illustrations are taken directly from the original slides.
+  </desc>
+  <defs>
+    <marker
+      id="arrow-blue"
+      data-slide-artwork="arrowhead:blue"
+      viewBox="-22 -13 26 26"
+      refX="2"
+      refY="0"
+      markerWidth="7"
+      markerHeight="7"
+      orient="auto-start-reverse"
+    >
+      <path d="M-21 -12L2 0L-21 12L-17 0Z" fill="#2652b5" stroke="#2652b5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+    </marker>
+    <marker
+      id="arrow-green"
+      data-slide-artwork="arrowhead:green"
+      viewBox="-22 -13 26 26"
+      refX="2"
+      refY="0"
+      markerWidth="7"
+      markerHeight="7"
+      orient="auto-start-reverse"
+    >
+      <path d="M-21 -12L2 0L-21 12L-17 0Z" fill="#076c59" stroke="#076c59" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+    </marker>
+    <marker
+      id="arrow-red"
+      data-slide-artwork="arrowhead:red"
+      viewBox="-22 -13 26 26"
+      refX="2"
+      refY="0"
+      markerWidth="7"
+      markerHeight="7"
+      orient="auto-start-reverse"
+    >
+      <path d="M-21 -12L2 0L-21 12L-17 0Z" fill="#b23f2b" stroke="#b23f2b" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="518" height="738" rx="24" fill="#fcfbf6" stroke="#ccd5df" />
+  <text x="28" y="48" font-size="30" fill="#152845" font-weight="400" font-family="Georgia, serif" text-anchor="start">
+    My proposal: isolate the critic
+  </text>
+  <text x="28" y="88" font-size="24" fill="#506079" font-weight="400" font-family="Arial, sans-serif" text-anchor="start">
+    A proposed control, not a paper result.
+  </text>
+  <rect x="28" y="114" width="464" height="104" rx="16" fill="#e6effc" stroke="#ccd5df" stroke-width="1.5" />
+  <text x="260" y="153" font-size="24" fill="#152845" font-weight="700" font-family="Arial, sans-serif" text-anchor="middle">
+    Freeze the actor and state
+  </text>
+  <text x="260" y="190" font-size="24" fill="#152845" font-weight="400" font-family="Arial, sans-serif" text-anchor="middle">
+    Generate one shared candidate pool
+  </text>
+  <path d="M260 218V250" fill="none" stroke="#2652b5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <path
+    d="M260 250H138V286"
+    fill="none"
+    stroke="#2652b5"
+    stroke-width="3"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    marker-end="url(#arrow-blue)"
+  />
+  <path
+    d="M260 250H382V286"
+    fill="none"
+    stroke="#076c59"
+    stroke-width="3"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    marker-end="url(#arrow-green)"
+  />
+  <rect x="28" y="290" width="220" height="180" rx="16" fill="#ffffff" stroke="#ccd5df" stroke-width="1.5" />
+  <text x="138" y="333" font-size="24" fill="#152845" font-weight="700" font-family="Arial, sans-serif" text-anchor="middle">Uniform random</text>
+  <g data-slide-artwork="icon:paper" transform="translate(103 390) scale(0.21287128712871287)">
+    <g transform="translate(0 0) scale(1)">
+      <path d="M-65 -86H33L65 -55V86H-65Z" fill="#ffffff" stroke="#152845" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M33 -86V-55H65Z" fill="#e6effc" stroke="#152845" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+      <line x1="-44" y1="-30" x2="45" y2="-30" stroke="#2652b5" stroke-width="5" />
+      <line x1="-44" y1="-10" x2="45" y2="-10" stroke="#506079" stroke-width="5" />
+      <line x1="-44" y1="10" x2="45" y2="10" stroke="#506079" stroke-width="5" />
+      <line x1="-44" y1="30" x2="45" y2="30" stroke="#506079" stroke-width="5" />
+      <line x1="-44" y1="50" x2="12" y2="50" stroke="#506079" stroke-width="5" />
+    </g>
+  </g>
+  <g data-slide-artwork="icon:paper" transform="translate(138 390) scale(0.21287128712871287)">
+    <g transform="translate(0 0) scale(1)">
+      <path d="M-65 -86H33L65 -55V86H-65Z" fill="#ffffff" stroke="#152845" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M33 -86V-55H65Z" fill="#e6effc" stroke="#152845" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+      <line x1="-44" y1="-30" x2="45" y2="-30" stroke="#2652b5" stroke-width="5" />
+      <line x1="-44" y1="-10" x2="45" y2="-10" stroke="#506079" stroke-width="5" />
+      <line x1="-44" y1="10" x2="45" y2="10" stroke="#506079" stroke-width="5" />
+      <line x1="-44" y1="30" x2="45" y2="30" stroke="#506079" stroke-width="5" />
+      <line x1="-44" y1="50" x2="12" y2="50" stroke="#506079" stroke-width="5" />
+    </g>
+  </g>
+  <g data-slide-artwork="icon:paper" transform="translate(173 390) scale(0.21287128712871287)">
+    <g transform="translate(0 0) scale(1)">
+      <path d="M-65 -86H33L65 -55V86H-65Z" fill="#ffffff" stroke="#152845" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M33 -86V-55H65Z" fill="#e6effc" stroke="#152845" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+      <line x1="-44" y1="-30" x2="45" y2="-30" stroke="#2652b5" stroke-width="5" />
+      <line x1="-44" y1="-10" x2="45" y2="-10" stroke="#506079" stroke-width="5" />
+      <line x1="-44" y1="10" x2="45" y2="10" stroke="#506079" stroke-width="5" />
+      <line x1="-44" y1="30" x2="45" y2="30" stroke="#506079" stroke-width="5" />
+      <line x1="-44" y1="50" x2="12" y2="50" stroke="#506079" stroke-width="5" />
+    </g>
+  </g>
+  <text x="138" y="452" font-size="24" fill="#152845" font-weight="400" font-family="Arial, sans-serif" text-anchor="middle">Pick one action</text>
+  <rect x="272" y="290" width="220" height="180" rx="16" fill="#e8f4ee" stroke="#ccd5df" stroke-width="1.5" />
+  <text x="382" y="333" font-size="24" fill="#076c59" font-weight="700" font-family="Arial, sans-serif" text-anchor="middle">Trained critic</text>
+  <g data-slide-artwork="character:assistant" transform="translate(382 389) scale(0.4195121951219512)">
+    <g transform="translate(0 0) scale(1)">
+      <path
+        d="M-86 94Q-87 52 -43 43L-19 38L-19 18H20L21 38L40 43Q81 51 86 94Z"
+        fill="#076c59"
+        stroke="#152845"
+        stroke-width="3"
+        stroke-linejoin="round"
+        stroke-linecap="round"
+      />
+      <path d="M-19 20V42Q0 66 21 42V20Z" fill="#cc8863" stroke="#152845" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M-57 71L-60 92M52 72L55 92" stroke="#152845" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+      <path
+        d="M-22 36L1 54L22 36L34 44L18 76L1 58L-17 76L-34 46Z"
+        fill="#f4f3e7"
+        stroke="#152845"
+        stroke-width="3"
+        stroke-linejoin="round"
+        stroke-linecap="round"
+      />
+      <path
+        d="M-48 -40Q-52 -74 -7 -76Q42 -79 49 -46L47 -13Q63 -24 60 -7Q55 6 46 5Q39 32 9 37Q-26 39 -42 8Q-55 12 -60 -5Q-63 -21 -48 -13Z"
+        fill="#cc8863"
+        stroke="#152845"
+        stroke-width="3"
+        stroke-linejoin="round"
+        stroke-linecap="round"
+      />
+      <path
+        d="M-47 -3Q-69 -52 -37 -71Q-8 -88 30 -76L54 -85Q58 -62 47 -57Q58 -39 48 -15L37 -21L28 -47L-34 -40Z"
+        fill="#1c3440"
+        stroke="#152845"
+        stroke-width="3"
+        stroke-linejoin="round"
+        stroke-linecap="round"
+      />
+      <path d="M-35 -56L12 -63M-15 -54L26 -60" stroke="#507679" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+      <g transform="translate(-18 -16) scale(1)">
+        <path d="M-10 -5Q-3 -10 8 -6" stroke="#1c3440" fill="none" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round" />
+        <circle cx="0" cy="5" r="3.65" fill="#152845" />
+        <circle cx="1" cy="4" r="1" fill="#ffffff" />
+        <ellipse cx="0" cy="4" rx="17" ry="15" fill="none" stroke="#152845" stroke-width="3" />
+      </g>
+      <g transform="translate(25 -16) scale(1)">
+        <path d="M-10 -5Q-3 -10 8 -6" stroke="#1c3440" fill="none" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round" />
+        <circle cx="0" cy="5" r="3.65" fill="#152845" />
+        <circle cx="1" cy="4" r="1" fill="#ffffff" />
+        <ellipse cx="0" cy="4" rx="17" ry="15" fill="none" stroke="#152845" stroke-width="3" />
+      </g>
+      <path d="M-1 -13L8 -13" stroke="#152845" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M4 -7L1 4L9 5" stroke="#9d553e" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M-6 15Q4 23 16 13" stroke="#152845" fill="none" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" />
+      <line x1="-93" y1="95" x2="93" y2="95" stroke="#152845" stroke-width="3" />
+    </g>
+  </g>
+  <text x="382" y="452" font-size="24" fill="#152845" font-weight="400" font-family="Arial, sans-serif" text-anchor="middle">Pick one action</text>
+  <path d="M138 470V502H260" fill="none" stroke="#2652b5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M382 470V502H260" fill="none" stroke="#076c59" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M260 502V536" fill="none" stroke="#2652b5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)" />
+  <rect x="28" y="540" width="464" height="100" rx="16" fill="#ffffff" stroke="#ccd5df" stroke-width="1.5" />
+  <text x="260" y="578" font-size="24" fill="#152845" font-weight="700" font-family="Arial, sans-serif" text-anchor="middle">
+    Continue each branch separately
+  </text>
+  <text x="260" y="614" font-size="24" fill="#152845" font-weight="400" font-family="Arial, sans-serif" text-anchor="middle">
+    Same corpus, policy, remaining budget
+  </text>
+  <text x="260" y="682" font-size="24" fill="#076c59" font-weight="400" font-family="Arial, sans-serif" text-anchor="middle">
+    Compare evidence, answers and latency.
+  </text>
+  <text x="260" y="717" font-size="24" fill="#152845" font-weight="400" font-family="Arial, sans-serif" text-anchor="middle">
+    Repeat across questions and seeds.
+  </text>
+</svg>

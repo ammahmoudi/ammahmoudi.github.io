@@ -3,7 +3,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta
     name="author"
     content="Amirhossein Mahmoudi"
-  /><title>RAG-Gym · Paper review | English V7</title>
+  /><title>RAG-Gym · Interactive paper review</title>
   <style id="lettering">
     @font-face {
       font-family: Display;
@@ -573,11 +573,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <main id="stage" class="loading" aria-label="RAG-Gym animated slides. Press question mark for help."></main>
     <span id="live" aria-live="polite"></span><button id="controls">Controls</button>
     <dialog id="help">
-      <h1>Record the lecture</h1>
-      <p>
-        Share just the slide window. Press N to open your script on a second screen. Present at your own pace, or use silent timed playback to
-        rehearse.
-      </p>
+      <h1>Presentation controls</h1>
+      <p>Explore the slides at your own pace, or use silent timed playback.</p>
       <dl>
         <dt>Space / →</dt>
         <dd>Reveal the next cue</dd>
@@ -587,8 +584,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <dd>Previous / next slide</dd>
         <dt>Home / End</dt>
         <dd>Opening / last cue</dd>
-        <dt>N</dt>
-        <dd>Private notes and next cue</dd>
+
         <dt>F</dt>
         <dd>Toggle full screen</dd>
         <dt>R</dt>
@@ -599,8 +595,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <dd>Show or close this guide</dd>
       </dl>
       <p>On touch screens, tap the left edge to go back or anywhere else to advance. Print to export all final builds.</p>
-      <p id="blocked" hidden>Allow pop-ups for this file, then press N again.</p>
-      <button>Return to lecture</button>
+
+      <button>Return to slides</button>
     </dialog>
     <script>
       const artwork = {
@@ -824,667 +820,313 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         {
           title: "Paper review · RAG-Gym: Supervising the search process produces reliable and generalizable information-seeking agents",
           ref: "Amirhossein Mahmoudi",
-          direction: "Let the paper annotations appear before you begin. Press Space to start the open-book exam.",
-          notes: [""],
           at: [0],
           end: 8,
         },
         {
           title: "An open-book exam",
           ref: "Mona Lisa · Leonardo da Vinci, public domain via Wikimedia Commons",
-          direction: "Give the audience a moment to answer before introducing the two students.",
-          notes: [
-            "Imagine you’re sitting an exam. The teacher puts a picture on the screen. You recognize that smile immediately. It’s the Mona Lisa.",
-            "Here’s the only question on the page. In which city is the museum that houses the Mona Lisa? Take a second to think about it.",
-            "You’re allowed to use the library. You can look up as many things as you like, but you have to write down what you searched for.",
-            "Meet Maya and Leo. They’ve both written the same city on their answer sheets. Before we mark them, let’s see how they got there.",
-          ],
           at: [8, 16.6206, 24.338, 31.6913],
           end: 39.4995,
         },
         {
           title: "Maya follows the evidence",
           ref: "Classroom example adapted from the idea in Xiong et al., Figure 1b",
-          direction: "Follow the connecting term, Louvre, from the first result into the second search.",
-          notes: [
-            "Maya breaks the question into two smaller ones. First she needs a museum. Then she needs the city where that museum is located.",
-            "She types, which museum houses the Mona Lisa? The library returns an entry that names the Louvre. Maya writes the name in her notebook.",
-            "Now watch what she does with that name. She puts it into her next search. Where is the Louvre? The museum’s address gives her Paris.",
-            "She writes Paris on the answer sheet. If I challenge her, she can point to the two pieces of evidence and show me how they fit together.",
-          ],
           at: [39.4995, 47.8023, 56.3441, 64.6695],
           end: 72.3805,
         },
         {
           title: "Leo also gets full marks",
           ref: "Teaching example   /   A true statement can be irrelevant to the question",
-          direction: "Let Leo’s second lookup appear before revealing the mark.",
-          notes: [
-            "Leo starts exactly the same way. He looks up the painting, finds the Louvre, and makes a note of it. So far, so good.",
-            "But now he remembers a photograph of the Eiffel Tower. Instead of looking up the museum, he asks which city the tower stands in.",
-            "The library gives a perfectly accurate answer. Paris. Leo copies the city onto his answer sheet. The teacher checks the answer key and gives him full marks.",
-            "Would you trust that method on another exam? The second entry tells us where the tower is. It doesn’t tell us where the painting is.",
-          ],
           at: [72.3805, 80.8227, 88.6404, 99.0092],
           end: 106.8405,
         },
         {
           title: "Which search deserves credit?",
           ref: "Xiong et al., Figure 1b   /   Outcome versus process supervision",
-          direction: "Hold both notebooks side by side. Remove the marks from the discussion and compare only the second actions.",
-          notes: [
-            "Put the two notebooks side by side. If I only get to see the last line, I can’t tell which student I should learn from.",
-            "Grading that last line is called outcome supervision. It’s attractive because we only need an answer key. But here it sends exactly the same signal twice.",
-            "Instead, pause after both students have identified the Louvre. From that identical starting point, which search would you recommend to the next student?",
-            "That comparison is process supervision. We can teach a better decision even when the final answers agree. Now replace the student with a language model.",
-          ],
           at: [106.8405, 114.5005, 124.4703, 133.3213],
           end: 142.4762,
         },
         {
           title: "Can we teach an AI to search, not just answer?",
           ref: "Xiong et al. · Nature Communications 17, 12017 (2026)",
-          direction: "Point out the framework first. The three highlighted methods together form the agent, not the framework.",
-          notes: [
-            "That’s the question behind this paper by Xiong and colleagues. Can feedback about individual searches help a language model find evidence and answer unfamiliar questions more reliably?",
-            "The authors built RAG-Gym, an experimental framework. It lets them change three things. First, how does the student decide what information is missing?",
-            "Second, how do we teach the student during practice? Third, when the exam starts and several searches seem possible, how do we choose one?",
-            "The authors combine their preferred choices into an agent called Re²Search++. We’ll build it a piece at a time, then see what happened on four tests.",
-          ],
           at: [142.4762, 153.7353, 163.5078, 171.7666],
           end: 181.4745,
         },
         {
           title: "What can Maya do without a search?",
           ref: "Xiong et al., Figure 2a–b",
-          direction: "Follow the token marks, then read the two outputs side by side.",
-          notes: [
-            "A large language model, or LLM, plays Maya. It predicts one token at a time. A token can be a whole word, part of a word, or punctuation.",
-            "Keep the library closed. In Direct mode, we ask for the answer alone. Maya writes “Paris.” Even that short reply can take separate tokens for the city and the period.",
-            "Now ask for written steps, called chain of thought, or CoT. Maya writes, “The Mona Lisa is in the Louvre. The Louvre is in Paris. So Paris.”",
-            "Both replies name the same city. The longer one gives us two claims we can check, but Maya hasn’t opened a book to verify either claim.",
-          ],
           at: [181.4745, 192.5754, 202.6148, 212.8211],
           end: 221.2054,
         },
         {
           title: "One lookup can leave a gap",
           ref: "Xiong et al., Figure 2a–c",
-          direction: "Follow the question and passage into the prompt. Point out the missing city.",
-          notes: [
-            "Let’s open the library. The text we send to a search system is called a query. For this first lookup, Maya sends the entire exam question unchanged.",
-            "Suppose one passage says the painting hangs in the Louvre. Combine the question and retrieved passages into one input, called an augmented prompt. Maya reads that prompt to answer.",
-            "That’s retrieval-augmented generation, or RAG. It changes what Maya reads for this question. Fine-tuning, by contrast, trains the model on examples and changes its learned weights.",
-            "In this basic version, Maya gets one lookup. Our passage names the museum but never mentions the city. Before asking again, let’s see where that passage came from.",
-          ],
           at: [221.2054, 230.5996, 241.4054, 253.1283],
           end: 263.8853,
         },
         {
           title: "Which library does Maya search?",
           ref: "Xiong et al., pp. 10–11",
-          direction: "Route the museum question to Wikipedia and contrast the medical collection.",
-          notes: [
-            "Suppose Maya narrows her question to “Which museum houses the Mona Lisa?” The researchers give her a fixed collection of documents to search, rather than access to the live web.",
-            "For general questions like ours, the library contains passages from English Wikipedia. One search tool, called BGE-Base, helps find passages that express the same idea in different words.",
-            "For MedQA, a medical question set, the researchers use the MedRAG collection of medical textbooks and StatPearls articles. Here a medical search tool called MedCPT handles meaning.",
-            "In either library, Maya can benefit from two clues. Does a passage use the words in her question? And does it express the idea she’s looking for?",
-          ],
           at: [263.8853, 274.1301, 286.9749, 298.949],
           end: 309.1604,
         },
         {
           title: "How do two rankings become one?",
           ref: "Xiong et al., pp. 10–11 • illustrative ranks",
-          direction: "Read down each ranking, then follow the Louvre passage into history.",
-          notes: [
-            "Back to the museum question. BM25 ranks passages by matching words, called lexical search. BGE-Base ranks them by similarity in meaning, called semantic search. Imagine these two lists.",
-            "The first passage matches “museum” and “Mona Lisa” but never names the museum. The second says the Louvre displays the painting. It ranks second for words and first for meaning.",
-            "Reciprocal rank fusion, or RRF, gives each passage points from both lists. Higher places earn more points. Here, second and first together beat first and eighth.",
-            "For every query Maya actually runs, the system appends that query and the top 32 passages from the combined ranking to her search history. What should she ask next?",
-          ],
           at: [309.1604, 322.7036, 332.894, 343.7229],
           end: 354.3596,
         },
         {
           title: "ReAct lets Maya ask again",
           ref: "Xiong et al., Figure 2a–c",
-          direction: "Let the audience propose the second query before revealing the new arrow.",
-          notes: [
-            "Maya thinks, “I need the museum’s name first.” She acts on that thought by asking, “Which museum houses the Mona Lisa?” The library names the Louvre.",
-            "Now she reasons from that result. “I know the museum, but I still need its city.” So she asks a second question, “Where is the Louvre?”",
-            "The library places the Louvre in Paris. Maya decides she has both facts and submits Paris. Answering ends the search, even if she could ask more questions.",
-            "ReAct interleaves reasoning and action. Maya reasons, then searches or answers. A search brings fresh information into the next decision. What if the library sends back pages of text?",
-          ],
           at: [354.3596, 364.1284, 372.2363, 382.5776],
           end: 394.4535,
         },
         {
           title: "Search-o1 summarizes each result",
           ref: "Xiong et al., Figure 2 and Box 1",
-          direction: "Trace the passage into the short note, then point to the missing city.",
-          notes: [
-            "Suppose Maya’s first search brings back pages about the painting, the artist, and the museum. Which words will actually help her write the next query?",
-            "Search-o1 adds a step after retrieval. It reads the documents with that particular query in mind and condenses the relevant evidence into a short, focused summary.",
-            "For “Which museum houses the Mona Lisa?” the note says, “The Louvre houses the Mona Lisa.” Maya can now reason from that note instead of rereading the pages.",
-            "A brief note makes the evidence easier to use. It still leaves Maya to decide what to check next. Could her own proposed answer tell her?",
-          ],
           at: [394.4535, 403.739, 413.9135, 423.3059],
           end: 432.4027,
         },
         {
           title: "Re²Search checks the first unsupported claim",
           ref: "Xiong et al., Figure 2c and Box 2",
-          direction: "Point to the wrong city in the draft. Follow the evidence as Maya corrects it.",
-          notes: [
-            "ReAct lets Maya reason and choose a move. Re²Search gives her a specific routine. At each step she drafts an explanation and an answer. Suppose her first guess is Lyon.",
-            "Her draft says the painting hangs in the Louvre and the Louvre is in Lyon. Which claim lacks evidence first? Even the museum needs checking. She asks, “Which museum houses the Mona Lisa?”",
-            "The result confirms the Louvre. Maya drafts again. Suppose she still guesses Lyon. This time the first unsupported claim is the city, so she asks, “Where is the Louvre?”",
-            "The passage says Paris. Maya revises her explanation and submits Paris instead of Lyon. That check for the first unsupported claim is called reflection. It guides the search without an answer key.",
-          ],
           at: [432.4027, 444.4598, 456.0361, 467.6703],
           end: 480.0919,
         },
         {
           title: "Which capabilities does each method use?",
           ref: "Adapted from Xiong et al., Fig. 2b. Final row and two right columns: Methods, p. 11.",
-          direction: "Read down the retrieval column. Reveal the last two rows together and preview the training and selection columns.",
-          notes: [
-            "Read down the middle column first. Direct and chain of thought both keep the library closed. The difference is whether Maya writes out the steps leading to Paris.",
-            "Basic RAG opens the library once for the original question. ReAct lets Maya use the museum’s name from that first lookup to ask a more precise second question.",
-            "Search-o1 also allows another lookup. Its distinctive step is to condense the retrieved passages into a note focused on the query Maya just asked the library.",
-            "Re²Search uses a draft to decide what needs checking. To teach Maya which move to make next, we’ll need a record of what she’s already seen.",
-          ],
           at: [480.0919, 489.3816, 499.1962, 509.243],
           end: 518.2427,
         },
         {
           title: "The notebook is the state",
           ref: "Xiong et al., Methods, equations 1–2",
-          direction: "Rewind to just after the museum lookup and match each symbol to a notebook entry.",
-          notes: [
-            "How could Maya learn from feedback? That’s the idea behind reinforcement learning. Freeze the exam before her second move. What information would you need to take over?",
-            "Keep the original question, capital Q, and the search history, H. Together they describe the current situation, called the state. The little t counts decision times.",
-            "At the first decision the history is empty. Each search adds a pair: the query, little q, and the documents the library returns, capital D.",
-            "So at decision two, Maya sees her question and one pair. She asked which museum houses the painting, and the documents name the Louvre. The city remains open.",
-          ],
           at: [518.2427, 528.9995, 539.4801, 548.9116],
           end: 559.4597,
         },
         {
           title: "One state, three possible moves",
           ref: "Xiong et al., Methods, equation 3",
-          direction: "Match the blue searches and gold answer to the two sets, then read the example probabilities.",
-          notes: [
-            "At decision two, consider just three moves. Ask where the Louvre is, ask where the Eiffel Tower is, or submit Paris now. Each whole move counts as one action.",
-            "In equation three, capital A means all allowed actions. A sub q contains queries. A sub p contains final answers. The cup symbol means union, so either kind is allowed.",
-            "Maya is the actor choosing a move. Her policy, pi, assigns each move a probability. Read pi of a given s as the chance of picking action a from state s.",
-            "Suppose she has a sixty percent chance of asking about the Louvre, thirty percent for the tower, and ten percent for answering now. Those are chances of choosing, not grades. We’ll use these same probabilities when we study preference training.",
-          ],
           at: [559.4597, 570.6418, 582.4502, 592.78],
           end: 606.8923,
         },
         {
           title: "What changes after a search?",
           ref: "Xiong et al., Methods, equations 1–4",
-          direction: "Follow the query from state two to three. Read each branch of the reward rule separately.",
-          notes: [
-            "At decision two Maya asks where the Louvre is. The library, her environment, returns a passage placing it in Paris. She adds the query and passage to her notebook for decision three.",
-            "This is a Markov decision process, or MDP. Markov means the current state and action tell us all we need to predict what happens next. The notebook already includes earlier searches.",
-            "The little t labels the decision. R of s sub t and a sub t gives the immediate reward for that action in that state. Under this grading rule, even a useful search earns zero.",
-            "Submitting ends the attempt. The answer key for question Q is g of Q. F is the grading rule. With exact matching, submitting Paris matches the key and earns one. Lyon would earn zero.",
-          ],
           at: [606.8923, 618.4924, 630.2385, 640.9165],
           end: 653.4816,
         },
         {
           title: "How much is a later point worth?",
           ref: "Zai & Brown, Deep Reinforcement Learning in Action, chs. 1–5",
-          direction: "Count the two delays back from the final point before substituting the discount.",
-          notes: [
-            "Maya earns zero for finding the museum, zero for locating it, and one for submitting Paris. Looking ahead from decision one, how much is that later point worth?",
-            "We call the total from decision one onward the return, G one. Each step of delay multiplies a reward by the discount factor, gamma. Two delays mean two factors of gamma.",
-            "Set gamma to one. Each reward counts in full, however late it arrives. So the return from the start is zero plus zero plus one, which equals one.",
-            "Now set gamma to zero point nine. The first two rewards are still zero. The last point counts as zero point nine times zero point nine times one, or zero point eight one.",
-          ],
           at: [653.4816, 663.7539, 674.9312, 684.1811],
           end: 695.4374,
         },
         {
           title: "Why can a bad search beat expectations?",
           ref: "Zai & Brown, Deep Reinforcement Learning in Action, chs. 1–5; Xiong et al., Figure 1b",
-          direction: "Measure the gap between the bars, then give Leo the same calculation.",
-          notes: [
-            "Later, a training method called PPO will use a comparison. Did a move do better than we expected from this notebook? Return to decision two and set gamma to one.",
-            "Suppose following Maya’s policy from here earns an average of zero point seven points. That’s the state value. This time Maya locates the Louvre and submits Paris, earning a return of one.",
-            "Subtract the average from this return. One minus zero point seven gives plus zero point three. That’s a sample estimate of advantage, how much better a move does than the policy’s usual result here.",
-            "But Leo searches for the Eiffel Tower and submits Paris too. Against the same average, he also gets plus zero point three. The final grade can’t tell us which search supplied the missing fact.",
-          ],
           at: [695.4374, 705.981, 717.1815, 729.2062],
           end: 741.2055,
         },
         {
           title: "How do we make training examples for a single move?",
           ref: "Xiong et al. · Methods, pp. 10–11",
-          direction: "Follow the retained attempts, then the three candidate moves. Point to the pair saved with the notebook.",
-          notes: [
-            "An answer key tells us which city to accept. It says nothing about which search Maya should try next. How can we turn that quiz into practice for individual decisions?",
-            "First, let the student attempt each question several times before any extra training. Check the final answers against the key and keep the histories of successful attempts.",
-            "Next, reopen each notebook at every decision along the way. Ask the student for several possible next moves, all starting from exactly the same page.",
-            "Finally, a teacher called GPT-4o ranks those moves. From its ranking we can make examples like this one: given what Maya knows here, prefer A to B.",
-          ],
           at: [741.2055, 751.4937, 761.4592, 771.2854],
           end: 781.4229,
         },
         {
           title: "Which attempts pass the answer check?",
           ref: "Xiong et al. · Methods, pp. 10–11 · Classroom example",
-          direction: "Trace Maya’s and Leo’s searches before revealing the two checks and the cross.",
-          notes: [
-            "For general questions, the researchers took the first thousand questions from the HotpotQA validation set. For medicine, they separately sampled a thousand questions from the MedQA training set.",
-            "Each question comes with a reference answer, called the gold answer. In our classroom example it’s Paris. Maya finds the Louvre, looks up its location and answers Paris.",
-            "Leo also answers Paris, but he looks up the Eiffel Tower instead. Imagine a third attempt that stops after the first search and submits the museum’s name.",
-            "Each complete attempt, including the searches and returned documents, is a rollout. The answer check drops the third rollout but keeps Leo’s detour. It checks only the ending.",
-          ],
           at: [781.4229, 793.0768, 804.045, 813.7784],
           end: 824.7096,
         },
         {
           title: "What else could Maya do at that step?",
           ref: "Xiong et al. · Methods, pp. 10–11",
-          direction: "Return to the shared page and uncover the three branches without taking any of them.",
-          notes: [
-            "Rewind to the point where Maya and Leo took different paths. The original question and the search history up to that moment form the state.",
-            "The first query asked which museum houses the Mona Lisa. The history includes the retrieved documents. To keep this page readable, we’re showing just their main point.",
-            "Now hold that state fixed. Draw several suggestions from the untuned model’s probabilities. One possible search asks where the Louvre is. Another asks where the Eiffel Tower is.",
-            "The model could also propose answering Paris immediately. These are alternatives, not three consecutive steps. The researchers collect choices like these at each state along the retained paths.",
-          ],
           at: [824.7096, 832.8921, 843.0592, 854.8328],
           end: 866.4955,
         },
         {
           title: "What does the teacher see and return?",
           ref: "Xiong et al. · Box 3, p. 13 · Illustrative exchange",
-          direction: "Read the inputs, then decode the JSON as positions in the candidate list.",
-          notes: [
-            "The teacher gets the original question and the search history, including the query and retrieved documents. We’ve shortened those documents here. The teacher doesn’t get the gold answer.",
-            "It also gets the proposed actions. Here we number A as one, B as two and C as three. Paris appears in a suggestion, not as a verified fact.",
-            "The prompt asks whether the evidence supports answering and whether each search adds useful information. GPT-4o returns only a JSON object listing the candidate numbers, best first.",
-            "Here’s one possible ranking, not a recorded response. A seeks the missing city, B investigates the wrong landmark, and C answers before the notebook supports Paris.",
-          ],
           at: [866.4955, 877.3641, 887.3571, 899.1222],
           end: 909.5383,
         },
         {
           title: "Who learns from one comparison?",
           ref: "Xiong et al. · Methods, p. 11; Eqs. 5–8",
-          direction: "Match the three symbols to the notebook and two moves, then distinguish the student from the scorer.",
-          notes: [
-            "Take one comparison from that ranking. A comes before B. To make this a training example, save both moves together with the state where the teacher compared them.",
-            "Read the three symbols in order. The state is our notebook. The plus marks the chosen search about the Louvre. The minus marks the rejected search about the tower.",
-            "Maya can learn in two different ways from this example. Supervised fine-tuning, or SFT, shows her A to imitate. Direct preference optimization, or DPO, contrasts A with B.",
-            "A separate scorer can also learn from both moves. Its job is to give A a higher score than B on this page. What changes inside a model during practice?",
-          ],
           at: [909.5383, 919.5246, 928.9066, 941.5118],
           end: 950.8293,
         },
         {
           title: "How does practice change Maya’s choices?",
           ref: "Xiong et al. · Fig. 3a · Illustrative network",
-          direction: "Follow a signal through the network, then watch the weight and the output change.",
-          notes: [
-            "A teacher’s note sits outside the student. We want Maya to suggest better searches even when nobody shows her that note. What has to change inside?",
-            "Maya represents a language model. Its neural network turns the notebook into numbers and processes them through connected layers to predict the next piece of text.",
-            "Each connection has a number called a weight that changes how strongly a signal contributes. Together, many such weights determine how likely each complete suggestion is.",
-            "Training measures an error and calculates how changing the weights would affect it. Small adjustments repeated across examples can make A more likely. That’s fine-tuning an existing model.",
-          ],
           at: [950.8293, 960.1306, 969.8871, 979.5276],
           end: 990.215,
         },
         {
           title: "Which weights can practice change?",
           ref: "Xiong et al. · Methods, p. 12",
-          direction: "Compare the changing grid with the fixed grid and its two narrow factors.",
-          notes: [
-            "Arrange the weights of one layer in a rectangular grid, a matrix. With full fine-tuning, every weight in the actor can change, including every entry you see here.",
-            "There’s a cheaper option. Leave the original grid untouched and learn two narrow matrices instead. Multiply them together to produce a correction the size of the original.",
-            "Add that correction to the original weights. This is low-rank adaptation, or LoRA. The shared inner dimension, called the rank here, was 256 in the paper.",
-            "The authors tried three ways to train Maya. Two used LoRA in the layers that weigh which words matter. The third updated the whole actor. These are alternatives, not successive lessons.",
-          ],
           at: [990.215, 1000.4873, 1010.1784, 1020.5546],
           end: 1032.2331,
         },
         {
           title: "Where does a query’s probability come from?",
           ref: "Teaching example · simplified tokens and probabilities, not paper measurements",
-          direction: "Read each token after its prefix. Follow the narrowing chance of completing the exact query.",
-          notes: [
-            "Maya writes a search one piece at a time. Imagine the query “Where is the Louvre?” split into four tokens. We’ll use made-up probabilities and stop at the question mark.",
-            "First, suppose the model gives Where a probability of point eight. After Where, it gives is a probability of one half. Both choices together have probability point four.",
-            "After Where is, suppose the next piece, the Louvre, has probability one half. Suppose the question mark is then certain. Multiplying along this path gives point two.",
-            "In the formula, each w is one token. The model sees the notebook and all earlier tokens. The large product sign means multiply those conditional probabilities to get the probability of this sequence.",
-          ],
           at: [1032.2331, 1042.6605, 1053.2689, 1063.7844],
           end: 1076.7473,
         },
         {
           title: "Teach Maya by showing her A",
           ref: "Xiong et al. · Fig. 3a; Methods, Eq. 5",
-          direction: "Read the target query aloud and point out which alternative is absent from the objective.",
-          notes: [
-            "First, give Maya the notebook and show her exactly what to write next. Our demonstration is the query, “Where is the Louvre?” She practices producing those words.",
-            "Suppose her probability of that query rises from twenty percent to sixty percent. The demonstration is now three times as likely when she sees that page.",
-            "Supervised fine-tuning, or SFT, tries to increase the average log probability of the demonstrations. A logarithm turns the product of probabilities for successive pieces of text into a sum.",
-            "The log of point two is about minus one point six one. At point six, it’s minus point five one, a higher score. But where does the formula tell Maya to avoid B?",
-          ],
           at: [1076.7473, 1087.0312, 1095.9286, 1108.1581],
           end: 1119.5073,
         },
         {
           title: "How much did A gain over B?",
           ref: "Xiong et al. · Methods, Eqs. 6–7 · Toy probabilities",
-          direction: "Read across both rows, then divide the two results in the right column.",
-          notes: [
-            "Start again with the same notebook. Freeze a copy of Maya’s starting model as a reference and train another copy. Imagine just three possible moves. These are illustrative model probabilities, not counts.",
-            "Each model predicts a probability for each next piece of text, or token. Multiply those probabilities along a complete move. Our frozen copy gives A point two, B point four and C point four.",
-            "Divide A by B. Point two divided by point four is one half. After some training, the other copy gives A point six, B point three and C point one. Its ratio is two.",
-            "Two divided by one half is four. A is now four times as likely relative to B as it was at the start. Direct preference optimization, or DPO, rewards that shift.",
-          ],
           at: [1119.5073, 1131.8546, 1144.2509, 1155.119],
           end: 1166.1198,
         },
         {
           title: "What does a fourfold shift tell DPO?",
           ref: "Xiong et al. · Methods, Eqs. 6–7 · Worked example",
-          direction: "Carry the four into the log, then compare the preference probability with Maya’s chance of generating A.",
-          notes: [
-            "The teacher picked A over B. How strongly does Maya’s change agree with that choice? Take the natural log of our fourfold shift. That gives about one point three nine.",
-            "We call this number the margin, delta. No change gives log one, or zero. A shift toward Leo’s B gives a negative margin. A shift toward Maya’s A gives a positive one.",
-            "A scale factor called beta controls how strongly that margin counts. With beta set to one, the sigmoid function turns the log of four into four over four plus one, or eighty percent.",
-            "Eighty percent measures agreement with the preference. The chance of generating A is still sixty percent. The loss on this pair is minus the log of point eight, about point two two three. Training tries to reduce that loss.",
-          ],
           at: [1166.1198, 1176.8302, 1187.8143, 1198.9757],
           end: 1212.059,
         },
         {
           title: "What if Maya learns from new attempts?",
           ref: "Xiong et al. · Methods, p. 12 · Illustrative PPO update",
-          direction: "Trace one sampled search to its reward, then separate the two kinds of model copy.",
-          notes: [
-            "Here’s a third way to train Maya. First, train a separate scorer on the teacher’s comparisons. It can now give a reward to a suggestion the teacher never saw.",
-            "Let Maya try the question again. Her current model samples A, the Louvre search. That’s an on-policy sample: the student we’re training made the choice using her current probabilities.",
-            "The scorer supplies a reward. We use rewards to estimate how much better a move was than expected. For a simple example, take a return of one minus a baseline of point seven. That gives a positive advantage of point three.",
-            "Proximal policy optimization, or PPO, compares Maya’s changing probabilities with a snapshot of the model that collected these attempts. We replace that snapshot for the next batch. DPO’s reference stays fixed.",
-          ],
           at: [1212.059, 1221.9524, 1233.0484, 1246.9118],
           end: 1260.8151,
         },
         {
           title: "How does PPO limit the incentive to change?",
           ref: "Xiong et al. · Methods, p. 12 · Standard PPO clipping example",
-          direction: "Trace both products down to the minimum. The smaller contribution wins, not the smaller probability.",
-          notes: [
-            "Suppose the snapshot gave A probability point four. During training it rises to point six. Divide new by old to get the ratio, one point five. A is fifty percent more likely.",
-            "One means no change. With a tolerance called epsilon of point two, our range runs from point eight to one point two. Clipping brings one point five down to the nearest edge, one point two.",
-            "Multiply the actual ratio by our positive advantage, point three. That gives point four five. Repeat with the clipped ratio of one point two. We get point three six.",
-            "PPO takes the smaller contribution, point three six. That’s what min means in the formula. The letter r is our ratio, and A with a hat is the estimated advantage. For this helpful search, increasing the ratio further earns no extra credit. The probability itself remains point six.",
-          ],
           at: [1260.8151, 1272.4892, 1284.2121, 1295.8928],
           end: 1314.1932,
         },
         {
           title: "Who ranks the moves at exam time?",
           ref: "Xiong et al. · Methods, Eq. 8; Fig. 4a · Toy scores",
-          direction: "Distinguish the teacher’s comparison from the critic’s two scores, then send only the actor and critic to the exam.",
-          notes: [
-            "During practice, GPT-4o said A was better than B. It didn’t give either move a grade. How can we use that judgment without asking GPT-4o every time?",
-            "Train a separate model, the action critic. It reads the notebook with each suggestion and predicts a score. Suppose it gives Maya’s search five and Leo’s two. These aren’t marks out of ten.",
-            "Only the gap matters. Five minus two gives three. The Bradley–Terry model applies the sigmoid to that gap, predicting about a ninety-five percent chance of preferring A. Training rewards agreement with the teacher.",
-            "That scorer can supply rewards for PPO or rank new moves at the exam. Re²Search++ pairs the critic with a DPO-trained Maya. She proposes moves, and the critic picks the highest-scoring one.",
-          ],
           at: [1314.1932, 1325.0503, 1336.3131, 1349.3289],
           end: 1363.1162,
         },
         {
           title: "Three ways to train the same student",
           ref: "Xiong et al., Methods, pp. 11–12 and Fig. 3 · Summary of actor training",
-          direction: "Trace one row at a time. The labels A and B refer to alternative actions, not to models.",
-          notes: [
-            "Here are three alternative recipes. In supervised fine-tuning, Maya practices the preferred search about the Louvre. The rejected search is absent from that training example.",
-            "In DPO, both searches appear. Maya learns to favor the Louvre query over the tower query, relative to a frozen copy of her starting model.",
-            "In PPO, Maya makes fresh attempts. A trained scorer supplies rewards. The update uses an advantage estimate and compares the actor with the version that collected those attempts.",
-            "These are alternatives, not three required stages. The authors chose DPO for the final actor. They also trained a separate critic to help select actions when answering new questions.",
-          ],
           at: [1363.1162, 1374.3912, 1383.7182, 1395.1741],
           end: 1407.2198,
         },
         {
           title: "How Re²Search++ chooses its next move",
           ref: "Xiong et al., Figures 1c, 3a and 4a; Methods, pp. 10–12.",
-          direction:
-            "Start with the draft. Distinguish DPO training from choosing at inference, then follow a search back to the notebook or a final answer to the exit.",
-          notes: [
-            "Re²Search is the strategy. Maya drafts an answer, checks the first unsupported claim, and searches for missing evidence. Both versions use this same loop. Both can revise a wrong draft.",
-            "The base name tells us how Maya searches, not how her weights were trained. For Re²Search++, the authors chose an actor trained with DPO on decisions from practice.",
-            "The second addition is how the system chooses at exam time. Instead of taking one proposal, the actor offers several. The trained critic ranks them. Only the winning move runs.",
-            "This is inference. The weights stay fixed. The notebook and draft can change. GPT-4o does not need to judge each decision, and the library has not become a live web browser.",
-          ],
           at: [1407.2198, 1420.1013, 1430.8215, 1441.9449],
           end: 1453.635,
         },
         {
           title: "The assistant ranks only what Maya proposes",
           ref: "Figure 4a and Methods, p. 12   /   Three illustrative candidates; the paper normally uses ten",
-          direction: "The scores are teaching examples, not probabilities or experimental measurements.",
-          notes: [
-            "We’re back at the moment when the notebook says Louvre. The student suggests three actions. Locate the museum, locate the tower, or immediately submit Paris.",
-            "The assistant scores each action with the same notebook in view. Let’s give the museum search five, the tower search two, and the premature answer one.",
-            "We take the largest score. That’s best of N, where N counts the proposed actions. We’ve shown three for clarity. The paper normally uses ten.",
-            "Only the winning search goes to the library. Generating ten proposals doesn’t mean retrieving ten sets of documents. And a good choice must first appear among the proposals.",
-          ],
           at: [1453.635, 1463.6678, 1472.4839, 1482.2258],
           end: 1492.9364,
         },
         {
           title: "Re²Search++ takes the exam from the beginning",
           ref: "Xiong et al., Figures 1c and 4a   /   Illustrated execution, not a benchmark item",
-          direction: "Trace the complete loop twice. At the third decision, the final answer wins and retrieval stops.",
-          notes: [
-            "Let’s rewind and run the complete agent. The blank notebook contains only our question. The first missing fact is the identity of the museum.",
-            "The trained actor proposes searches. The critic selects the one asking where the painting is displayed. The library returns the Louvre. We add that evidence to the notebook.",
-            "Same actor, same critic, different notebook. Now the identity is settled, and the address is missing. This time the search for the Louvre’s location wins.",
-            "The evidence now connects the painting to Paris. The actor proposes answering, the critic prefers it to another search, and the exam ends. Would that work beyond our classroom?",
-          ],
           at: [1492.9364, 1502.168, 1512.3859, 1521.8332],
           end: 1532.509,
         },
         {
           title: "How do we test Maya on new questions?",
           ref: "Xiong et al. (2026), Methods, p. 10",
-          direction: "Compare the three Wikipedia tests on the left with MedQA on the right. Only an executed search adds documents.",
-          notes: [
-            "Maya can connect the Mona Lisa to the Louvre and the Louvre to Paris. Can she connect two facts on a new question? The authors use four test sets.",
-            "Three draw on Wikipedia. HotpotQA and Two Wiki each have a thousand test questions. Bamboogle has just 125, each requiring two facts that are hard to find together.",
-            "MedQA switches to medical textbooks and articles. For each of its 1,273 questions, Maya sees four options. Only one is correct, and she must choose one.",
-            "The authors set aside separate practice questions. In this study, each search the agent actually runs adds the 32 highest-ranked documents to its notebook. Proposed searches alone add nothing.",
-          ],
           at: [1532.509, 1542.1702, 1553.8351, 1565.3955],
           end: 1577.5225,
         },
         {
           title: "How much credit does “Paris France” earn?",
           ref: "Xiong et al. (2026), Methods, p. 10 · Worked example",
-          direction: "Compare the denominators down the middle column, then count Paris once in each answer.",
-          notes: [
-            "The answer key says Paris. Maya writes Paris France. We understand her, but exact match asks whether the whole answer matches the key. That extra word makes her score zero.",
-            "For partial credit, count words. Precision asks how many words Maya wrote were right: one of two. Recall asks how many words in the key she included: one of one.",
-            "Token F1 balances both. Count Paris once in each answer. That's two matches out of three word positions altogether, so she earns two thirds, about 67 F1 points.",
-            "MedQA accuracy counts correct choices across questions. To check the notebook instead, measure document recall. If Maya finds one of two required pages, that's 50 percent document recall.",
-          ],
           at: [1577.5225, 1589.2894, 1599.8629, 1610.9356],
           end: 1623.5155,
         },
         {
           title: "Does checking for missing facts help?",
           ref: "Xiong et al. (2026), Fig. 2d",
-          direction: "Follow a single spoke outward before comparing the red outline across plots.",
-          notes: [
-            "Start with the search strategy. Once Maya knows the painting hangs in the Louvre, reflection means asking which claim still lacks evidence. Here, it's the museum's location.",
-            "Each plot compares six strategies under one training condition. Pick a spoke and read outward. Farther from the center means a higher score on that particular measure.",
-            "Follow the red outline for Re²Search. It covers the largest area even before extra training, and that pattern holds across all three ways of training the agent.",
-            "That makes reflection worth investigating. The outlines compare complete strategies, though. They can't tell us how many points Maya gained solely by checking for a missing fact.",
-          ],
           at: [1623.5155, 1634.4422, 1643.8083, 1653.4835],
           end: 1663.9039,
         },
         {
           title: "Which training method helps Re²Search most?",
           ref: "Xiong et al. (2026), Fig. 3b and Methods, p. 12",
-          direction: "Start with one task’s subtraction, then average the four gains. Keep the eye on this one panel.",
-          notes: [
-            "Keep Re²Search fixed. Take HotpotQA alone. Subtract the untuned agent's F1 from its F1 after training. That's one dot. Zero means no change, not zero correct answers.",
-            "Repeat for each test. The line averages four gains: three in F1 and one in medical accuracy. The band extends one standard deviation either side, showing how much those gains vary across tasks.",
-            "On average, copying good moves with SFT adds about 1.6 points. Comparing pairs with DPO adds 3.9. Learning from a reward model with PPO adds 3.1.",
-            "DPO leads here, but the training methods also changed how much of the model could learn. SFT and DPO tuned small additions called adapters. PPO updated the entire reasoning model.",
-          ],
           at: [1663.9039, 1677.0566, 1689.7432, 1702.2788],
           end: 1714.6728,
         },
         {
           title: "Can the assistant guide a different model?",
           ref: "Xiong et al. (2026), Fig. 4d and Methods, p. 12",
-          direction: "Trace the handoff, then read the two GPT-4o-mini bars on MedQA, not the Llama bars.",
-          notes: [
-            "Imagine an assistant learning from Maya's notebook and then advising another student. Here it learns from Llama's search histories. The authors reuse it with GPT-4o-mini without retraining it. That's transfer.",
-            "Now hold the student and the exam fixed. Both bars we want are for GPT-4o-mini on MedQA. Without the assistant, the hatched bar shows 76.8 percent correct.",
-            "With the assistant choosing among GPT-4o-mini's proposals, the solid bar reaches 78.1 percent. Subtract 76.8 from 78.1. That's an absolute gain of 1.3 percentage points.",
-            "The unguided student takes one best guess. With guidance it samples several moves. The gain tells us how well that whole procedure transfers, not how much ranking alone helps.",
-          ],
           at: [1714.6728, 1727.7284, 1739.521, 1754.0419],
           end: 1765.066,
         },
         {
           title: "How big is the gap on unfamiliar questions?",
           ref: "Xiong et al. (2026), Fig. 5b–c · Approximate F1",
-          direction: "Read the two backbone keys before comparing within Llama. Check the different pattern on Qwen.",
-          notes: [
-            "Search-R1 and R1-Searcher are separate systems. Both reward a search by whether the final answer is right. Re²Search++ combines reflection, DPO on pairs of moves and the assistant's guidance.",
-            "Compare within one underlying model. The Llama panel includes R1-Searcher but not Search-R1. On HotpotQA, R1-Searcher gets about 57 F1 points and Re²Search++ gets 60, roughly three more.",
-            "On Bamboogle, unseen in training, the same comparison goes from about 53 to 66. That's a thirteen-point gap, though this test has only 125 questions.",
-            "Qwen includes both baselines. Re²Search++ trails both on HotpotQA but beats both on Bamboogle. The authors also report better document recall. Finding supporting pages doesn't prove the agent used them.",
-          ],
           at: [1765.066, 1778.4424, 1792.615, 1803.8112],
           end: 1818.4851,
         },
         {
           title: "What should the assistant learn to reward?",
           ref: "Xiong et al. (2026), Fig. 6a–d · Illustrative rollout",
-          direction: "Separate the example fraction from the paper’s test scores. Follow the same Two Wiki panel across methods.",
-          notes: [
-            "How should we train the assistant? Random means picking a move by chance. Final outcome means checking the finished answer against the key. That gives Leo credit for Paris without judging his detour.",
-            "A rollout means finishing from a particular move. Imagine four finishes after Leo looks up the Eiffel Tower. Three end in Paris. His move earns three quarters, even if he remembered Paris.",
-            "Alternatively, Llama or GPT-4o can act as the teacher. Each ranks candidate moves against the notebook. Does locating the tower actually help establish where the Louvre is?",
-            "Now test the student with each trained assistant. These numbers measure answer F1 on Two Wiki, not a single action’s reward. Final outcomes yield 55.6, random preferences 42, rollouts 49.6, Llama rankings 48.2 and GPT-4o rankings 57.9. Only the last one beats final outcomes here.",
-          ],
           at: [1818.4851, 1830.5074, 1842.6177, 1854.0503],
           end: 1876.2707,
         },
         {
           title: "More choices can mean a worse answer",
           ref: "Xiong et al. (2026), Fig. 6f",
-          direction: "Count alternatives at one decision, not searches, then read the last two medical scores.",
-          notes: [
-            "Give Maya more chances to propose a useful move. The assistant still picks just one. Here, N counts alternatives at a single decision, not trips to the library.",
-            "Follow the medical accuracy curve. With fifteen proposals at each decision, the system answers 72.8 percent correctly. Would another five proposals help it find an even better move?",
-            "At twenty proposals, accuracy falls to 71.2 percent. That's 1.6 percentage points lower despite the extra work of generating and scoring five more possibilities at each decision.",
-            "Perhaps one misleading proposal gets an unusually high score. The curve can't establish why accuracy fell, or whether fifteen would be the best choice on another exam.",
-          ],
           at: [1876.2707, 1886.6866, 1898.4675, 1910.7667],
           end: 1920.8345,
         },
         {
           title: "Who checks the teacher’s choice?",
           ref: "Xiong et al. (2026), Figs. 3–6 · Interpretation",
-          direction: "Trace the two notebooks. Ask what a reader could check that an answer key cannot.",
-          notes: [
-            "Maya and Leo both wrote Paris. The answer key gives them equal credit. Only Maya's second page establishes the fact we needed: the Louvre is in Paris.",
-            "So here's the takeaway. Teaching an agent which search to make can improve both the pages it finds and the answers it gives. But the source of that feedback matters.",
-            "Even a higher answer score can't tell us whether the teacher rewarded a useful move. And the complete systems changed several things together, including how they chose moves.",
-            "That's why we need human readers. Show them the same notebook and the same options. Would they agree with the teacher about which move fills the gap?",
-          ],
           at: [1920.8345, 1931.6102, 1941.5568, 1951.325],
           end: 1959.8994,
         },
         {
           title: "Why ask people to check the teacher?",
           ref: "Xiong et al., p. 9   /   Independent human check on 100 HotpotQA decisions",
-          direction: "Make the denominator explicit. The reviewers are checking teaching labels, not answering all test questions.",
-          notes: [
-            "Let’s separate two jobs. The answer key can tell us whether Paris is correct. It can’t tell us whether looking up the tower was a sensible decision.",
-            "During training, GPT-4o ranks possible next moves. If those rankings are poor, both the actor and the critic can learn bad habits. So the researchers check the teacher.",
-            "They asked people to judge one hundred HotpotQA decisions independently, using the same criteria. Would a person recommend the same next action as GPT-4o? In eighty-two cases, yes.",
-            "The remaining eighteen are disagreements, not eighteen proven mistakes. This is a check on the training labels, not answer accuracy. A human doesn’t have to approve each search during the exam.",
-          ],
           at: [1959.8994, 1968.922, 1979.6465, 1992.0776],
           end: 2003.4616,
         },
         {
           title: "Paris was never the hard part",
           ref: "Conclusion   /   Return to the opening exam",
-          direction: "Bring back the two paths. Close the loop by answering the research question, not by repeating the method names.",
-          notes: [
-            "Remember those two answer sheets? They both said Paris. What distinguished Maya was that the museum she found became the subject of her next search.",
-            "That’s the behavior the authors wanted to teach. Reflection locates a gap. Preference training changes which actions the student suggests. A critic helps choose among them.",
-            "Did this help beyond the training questions? In the paper’s tests, the combined agent often found more supporting evidence and performed well on unfamiliar questions. But several components changed together, and filtering for successful answers can discard good searches on failed paths.",
-            "That brings us back to the opening exam. Before giving full marks, open the notebook. A search agent should be able to show how the evidence it gathered supports the answer it gave.",
-          ],
           at: [2003.4616, 2012.9487, 2023.5264, 2040.3345],
           end: 2050.6852,
         },
         {
           title: "The paper and the course textbook",
           ref: "Xiong et al. (2026) · Zai & Brown (2020)",
-          direction: "Leave the source details on screen as you finish. The illustration credit and figure license are printed here.",
-          notes: [
-            "The research paper is by Guangzhi Xiong and colleagues, published in Nature Communications in twenty twenty-six. The comparison between two search paths comes from its first figure.",
-            "I changed the example to the Mona Lisa for this presentation. The experimental charts come from the paper itself. The comparison numbers describe the authors’ experiments.",
-            "For the reinforcement learning concepts, I followed our course textbook, Deep Reinforcement Learning in Action, by Alexander Zai and Brandon Brown, especially the first five chapters.",
-            "The book explains how decisions lead to delayed rewards. The paper shows why a teacher might also want to look at the decisions themselves. That concludes my review of the paper. I’ll finish with two separate proposals of my own.",
-          ],
           at: [2050.6852, 2061.3406, 2071.264, 2082.5372],
           end: 2096.1778,
         },
         {
           title: "My proposal 1: one pool, two selectors",
           ref: "Proposed experiment   /   Not an experiment reported by Xiong et al.",
-          direction: "The candidate list is generated once and shared. The two branches differ only in how they choose an action.",
-          notes: [
-            "This is my proposal, not a result from the paper. Does the trained assistant really choose well, or is the benefit simply having more options to consider?",
-            "Freeze the actor and the notebook. Generate fifteen candidate actions once. Copy that exact list to two selectors. Neither selector gets a better set of suggestions.",
-            "One picks an action uniformly at random. The other picks the critic’s favorite. Execute each choice separately. Use the same library, continuation policy and remaining search budget.",
-            "Repeat over many questions and random seeds. Compare differences in evidence recall and final answer scores, along with extra time. That isolates the value of ranking at this decision.",
-          ],
           at: [2096.1778, 2105.5793, 2116.0294, 2127.6521],
           end: 2139.5353,
         },
         {
           title: "My proposal 2: spend less on easy decisions",
           ref: "Future research proposal   /   Candidate counts are illustrative, not measured outcomes",
-          direction: "Point out the stop rule and the hard budget. Do not equate score margins with calibrated confidence.",
-          notes: [
-            "My second proposal changes the number of suggestions. The first classroom question might be easy. It seems wasteful to generate fifteen proposals just to decide whether to look up the painting.",
-            "Start with three. If one well-supported action ranks far above its alternatives, take it. If two plausible actions are close, try another batch of three.",
-            "We can’t assume a large score gap means the assistant is right. First check that relationship on held-out examples. Stop adding options at a fixed maximum.",
-            "Compare the adaptive rule against a fixed pool at the same average cost. I’d want to preserve answer quality and evidence recall, while putting more effort into genuinely difficult decisions. Thank you for watching.",
-          ],
           at: [2139.5353, 2151.4605, 2161.0007, 2170.924],
           end: 2185.4226,
         },
       ];
       const canvas = document.querySelector("#stage"),
         meter = document.createElement("canvas").getContext("2d");
-      const pad = (n) => String(n).padStart(2, "0"),
-        clock = (t) => `${pad(Math.floor(t / 60))}:${pad(Math.floor(t % 60))}`;
+      const pad = (n) => String(n).padStart(2, "0");
       const times = book.flatMap((page, i) => page.at.map((start, k) => ({ i, k, start, end: page.at[k + 1] ?? page.end }))),
         duration = times.at(-1).end;
       const ink = "#152845",
@@ -3559,30 +3201,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         current = -1,
         position = 0,
         automatic = false,
-        playing = 0,
-        speaker = null,
-        notified = -1;
+        playing = 0;
       const help = document.getElementById("help"),
         live = document.getElementById("live");
       const titles = times.map(
         ({ i, k }) => `${i === 0 ? "Cover" : pad(i) + " / " + (book.length - 1)}  ·  ${book[i].title}  ·  ${k + 1} of ${book[i].at.length}`
       );
-      function notify() {
-        if (!speaker || speaker.closed) return;
-        const doc = speaker.document,
-          here = times[current],
-          next = times[current + 1],
-          tick = clock(position);
-        doc.getElementById("time").textContent = (automatic ? "PLAYING   " : "CUE   ") + tick + " / " + clock(duration);
-        if (notified === current) return;
-        notified = current;
-        const set = (key, s) => (doc.getElementById(key).textContent = s);
-        set("heading", titles[current]);
-        set("copy", here.i === 0 ? book[0].direction : book[here.i].notes[here.k]);
-        set("after", next ? book[next.i].notes[next.k] : "End of lecture.");
-        set("next", next ? "Next   /   " + clock(next.start) + "   /   " + book[next.i].title : "End");
-        set("ref", book[here.i].ref);
-      }
+
       function paint(j, elapsed) {
         const { i, k, start, end } = times[j];
         if (i !== active) {
@@ -3596,7 +3221,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           live.textContent = titles[j];
         }
         draw[i](k, elapsed);
-        notify();
       }
       function locate(s) {
         return Math.max(
@@ -3607,7 +3231,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       function stop() {
         cancelAnimationFrame(playing);
         automatic = false;
-        notify();
       }
       window.seek = (s) => {
         stop();
@@ -3626,7 +3249,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           if (t < times[j].end - position) playing = requestAnimationFrame(animate);
         };
         animate();
-        notify();
       }
       function auto() {
         if (automatic) {
@@ -3647,28 +3269,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         };
         step();
       }
-      function openNotes() {
-        if (speaker && !speaker.closed) {
-          speaker.focus();
-          return;
-        }
-        speaker = window.open("", "_blank", "popup,width=880,height=800");
-        if (!speaker) {
-          help.showModal();
-          document.getElementById("blocked").hidden = false;
-          return;
-        }
-        const d = speaker.document;
-        d.title = "Private notes | RAG-Gym";
-        d.documentElement.lang = "en";
-        d.body.innerHTML = `<style>body{background:#102d3a;color:#fbf6e9;font:20px/1.48 system-ui;margin:clamp(20px,4vw,48px)}h1{font:29px Georgia}p{margin:.5em 0 1.3em}#copy{font-size:clamp(25px,3.8vw,40px);line-height:1.36}aside,small{color:#71e2bf;font:17px/1.5 monospace}#after{color:#e1ddc9;font-size:23px}nav{display:flex;flex-wrap:wrap;gap:12px}button{color:#102d3a;background:#71e2bf;border:0;padding:13px;font-size:18px;border-radius:4px;cursor:pointer}#ref{color:#c3d2d3;font-size:16px}</style><aside id="time"></aside><h1 id="heading"></h1><p id="copy"></p><small id="next"></small><p id="after"></p><nav><button>Previous</button><button>Next cue</button><button>Play / pause</button><button>Replay</button></nav><p id="ref"></p>`;
-        d.querySelectorAll("button").forEach(
-          (el, i) => (el.onclick = [() => jump(current - 1, true), () => jump(current + 1), auto, () => jump(current)][i])
-        );
-        d.addEventListener("keydown", key);
-        notified = -1;
-        notify();
-      }
+
       function key(e) {
         if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
         const k = e.key.toLowerCase();
@@ -3692,7 +3293,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           end: () => jump(times.length - 1, true),
           p: auto,
           r: () => jump(current),
-          n: openNotes,
+
           f: () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()),
           "?": () => {
             stop();
@@ -3713,9 +3314,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const at = times[current];
         draw[active](at.k, 100);
       });
-      window.addEventListener("pagehide", () => {
-        if (speaker && !speaker.closed) speaker.close();
-      });
+
       window.ready = Promise.all(
         ["800 150px Display", "400 42px DMS", "700 40px DMS", "400 70px Source", "italic 70px Source", "500 27px Plex"].map((s) =>
           document.fonts.load(s)
